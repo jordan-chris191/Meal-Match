@@ -1,0 +1,37 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: symfony_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: symfonyTest
+      MYSQL_USER: chris
+      MYSQL_PASSWORD: chris
+    ports:
+      - "3306:3306"
+    volumes:
+      - symfonyTest:/var/lib/mysql
+    networks:
+      - symfony_network
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: symfony_phpmyadmin
+    restart: always
+    depends_on:
+      - mysql
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: admin
+    ports:
+      - "8888:80"
+    networks:
+      - symfony_network
+
+volumes:
+  symfonyTest:
+
+networks:
+  symfony_network:

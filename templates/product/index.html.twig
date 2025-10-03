@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}All Products{% endblock %}
+
+{% block body %}
+
+    <div class="container mx-auto px-4 py-12">
+    <div class="flex items-center justify-between mb-8">
+        <h1 class="text-3xl font-bold">Food Products</h1>
+        <a href="{{ path('app_product_new') }}"
+           class="px-6 py-3 bg-green-600 text-white text-sm font-medium rounded-lg shadow hover:bg-green-700">
+            Add New Product
+        </a>
+    </div>
+
+    {% if products is not empty %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for product in products %}
+                <div class="bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden">
+                    <!-- Image -->
+                    <div class="w-full h-48 bg-gray-100 flex items-center justify-center">
+                        {% if product.image %}
+                            <img src="{{ asset('uploads/products/' ~ product.image) }}" 
+                                 alt="{{ product.name }}" 
+                                 class="object-cover w-full h-full">
+                        {% else %}
+                            <span class="text-gray-400 text-sm">No image</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="p-4">
+                        <h2 class="text-lg font-bold text-gray-800 truncate">{{ product.name }}</h2>
+                        <p class="text-green-600 font-semibold mb-3">₱{{ product.price }}</p>
+
+                        <div class="flex gap-2">
+                            <a href="{{ path('app_product_show', {'id': product.id}) }}" 
+                               class="flex-1 px-3 py-2 text-center bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600">
+                                View
+                            </a>
+                            <a href="{{ path('app_product_edit', {'id': product.id}) }}" 
+                               class="flex-1 px-3 py-2 text-center bg-yellow-500 text-white text-sm rounded-lg hover:bg-yellow-600">
+                                Edit
+                            </a>
+                            {{ include('product/_delete_form.html.twig') }}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-gray-500">No products found.</p>
+    {% endif %}
+
+   
+</div>
+{% endblock %}
